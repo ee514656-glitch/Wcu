@@ -1,0 +1,55 @@
+#include <stdio.h>
+#include <string.h>
+
+void registerUser() {
+    FILE *file;
+    char username[50], password[50];
+
+    file = fopen("users.txt", "a");
+    if (file == NULL) {
+        printf("Fayl acila bilmedi!\n");
+        return;
+    }
+
+    printf("Yeni istifadeci adi daxil edin: ");
+    scanf("%s", username);
+
+    printf("Yeni sifre daxil edin: ");
+    scanf("%s", password);
+
+    fprintf(file, "%s %s\n", username, password);
+    fclose(file);
+
+    printf("Qeydiyyat ugurla tamamlandi!\n");
+}
+
+void loginUser() {
+    FILE *file;
+    char username[50], password[50];
+    char fileUser[50], filePass[50];
+    int found = 0;
+
+    file = fopen("users.txt", "r");
+    if (file == NULL) {
+        printf("Istifadeci bazasi tapilmadi!\n");
+        return;
+    }
+
+    printf("Istifadeci adi daxil edin: ");
+    scanf("%s", username);
+
+    printf("Sifre daxil edin: ");
+    scanf("%s", password);
+
+    while (fscanf(file, "%s %s", fileUser, filePass) != EOF) {
+        if (strcmp(username, fileUser) == 0 &&
+            strcmp(password, filePass) == 0) {
+            found = 1;
+            break;
+        }
+    }
+
+    fclose(file);
+
+    if (found)
+        printf("Login ug
